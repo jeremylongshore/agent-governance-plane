@@ -15,7 +15,7 @@ Intent Solutions is a Claude Partner Network Select Services Partner.
 
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/U5S225PTME)
 
-**Links:** [GitHub Pages](https://jeremylongshore.github.io/agent-governance-plane/) · [Gist one-pager + operator audit](https://gist.github.com/jeremylongshore/523b9e5f58e5724854bdb234a4874a04) · [CCSC substrate](https://github.com/jeremylongshore/claude-code-slack-channel)
+**Links:** [GitHub Pages](https://jeremylongshore.github.io/agent-governance-plane/) · [Gist one-pager + operator audit](https://gist.github.com/jeremylongshore/523b9e5f58e5724854bdb234a4874a04) · [CCSC substrate](https://github.com/jeremylongshore/claude-code-slack-channel) · [Paid setup and support](#commercial-setup-and-support)
 
 ## Overview
 
@@ -223,6 +223,24 @@ AGP's v0 security posture is deliberately narrow: it makes exactly one claim —
 **signed audit log of every tool call**, verifiable offline. See
 [SECURITY.md](SECURITY.md) for vulnerability reporting and the honest threat model
 (a container is namespace/cgroup isolation, not a VM boundary).
+
+## Commercial setup and support
+
+AGP is free under Apache-2.0 and is built to be run by one operator without us. If
+you would rather have help, [Intent Solutions](https://intentsolutions.io/), the
+maintainer's company and a Select Services Partner in the Claude Partner Network,
+does it as paid work:
+
+- **Setup.** We install AGP on your own machine or server, wire the Slack approvals,
+  write the policy rules for your repositories, mint the signing key, confirm
+  `agp doctor` passes, and hand over a runbook.
+- **Support.** Upgrades, rule changes, and help when something breaks.
+
+What we set up is what [Scope](#scope) lists as supported today: single-operator and
+self-hosted. There is no hosted version. Scope and price are agreed before any work
+starts. Paid work buys our time, not a different license.
+
+[Tell us what you are running](https://intentsolutions.io/contact/).
 
 ## License
 

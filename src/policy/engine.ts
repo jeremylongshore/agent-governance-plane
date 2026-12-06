@@ -10,7 +10,7 @@
 
 import { existsSync, readFileSync } from "node:fs";
 import { z } from "zod";
-import { Actor } from "../contracts/_common.ts";
+import { Actor, legacyInteger } from "../contracts/_common.ts";
 import { PolicyTier, PolicyVerdict } from "../contracts/policy-verdict.ts";
 
 export const PolicyEffect = z.enum(["allow", "deny", "require"]);
@@ -25,7 +25,7 @@ export const PolicyRule = z.object({
   actor: Actor.optional(),
   tier: PolicyTier.optional(),
   /** Tie-breaker within the same effect; higher wins (default 0). */
-  priority: z.number().int().optional(),
+  priority: legacyInteger().optional(),
   reason: z.string().optional(),
 });
 export type PolicyRule = z.infer<typeof PolicyRule>;

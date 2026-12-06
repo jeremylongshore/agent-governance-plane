@@ -24,7 +24,7 @@ export const ApprovalRequest = z.object({
 }).superRefine((r, ctx) => {
   if (r.verdict.decision !== "require") {
     ctx.addIssue({
-      code: z.ZodIssueCode.custom,
+      code: "custom",
       path: ["verdict", "decision"],
       message: "an ApprovalRequest may only be raised for a 'require' verdict",
     });

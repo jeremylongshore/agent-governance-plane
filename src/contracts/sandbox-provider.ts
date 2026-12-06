@@ -7,6 +7,7 @@
 // over-claiming, so callers reason about real guarantees.
 
 import { z } from "zod";
+import { legacyInteger } from "./_common.ts";
 
 export const SandboxSpec = z.object({
   /** Container image (or equivalent) to run the intendant in. */
@@ -19,7 +20,7 @@ export const SandboxSpec = z.object({
 export type SandboxSpec = z.infer<typeof SandboxSpec>;
 
 export const ExecResult = z.object({
-  exitCode: z.number().int(),
+  exitCode: legacyInteger(),
   stdout: z.string(),
   stderr: z.string(),
 });

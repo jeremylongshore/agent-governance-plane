@@ -28,7 +28,7 @@ export const PolicyVerdict = z
   .superRefine((v, ctx) => {
     if (v.decision === "require" && v.ruleId === null) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: "custom",
         path: ["ruleId"],
         message: "a 'require' verdict must name the rule that demands approval",
       });

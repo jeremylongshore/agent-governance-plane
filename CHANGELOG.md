@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.110] - 2026-12-06
+
+### Changed
+
+- docs(readme): add a commercial setup and support section (#141) (bdd56dc)
+
 ## [0.1.109] - 2026-12-06
 
 ### Fixed
@@ -778,7 +784,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Dependabot configuration
 - EditorConfig and gitattributes
 
-[Unreleased]: https://github.com/jeremylongshore/agent-governance-plane/compare/v0.1.109...HEAD
+[Unreleased]: https://github.com/jeremylongshore/agent-governance-plane/compare/v0.1.110...HEAD
+[0.1.110]: https://github.com/jeremylongshore/agent-governance-plane/compare/v0.1.109...v0.1.110
 [0.1.109]: https://github.com/jeremylongshore/agent-governance-plane/compare/v0.1.108...v0.1.109
 [0.1.108]: https://github.com/jeremylongshore/agent-governance-plane/compare/v0.1.107...v0.1.108
 [0.1.107]: https://github.com/jeremylongshore/agent-governance-plane/compare/v0.1.106...v0.1.107

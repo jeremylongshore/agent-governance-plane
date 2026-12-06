@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.109] - 2026-12-06
+
+### Fixed
+
+- fix(deps): move to patched Zod 4.6.6 while preserving the contract domains (#143) (4c33a29)
+
 ## [0.1.108] - 2026-10-14
 
 ### Changed
@@ -772,7 +778,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Dependabot configuration
 - EditorConfig and gitattributes
 
-[Unreleased]: https://github.com/jeremylongshore/agent-governance-plane/compare/v0.1.108...HEAD
+[Unreleased]: https://github.com/jeremylongshore/agent-governance-plane/compare/v0.1.109...HEAD
+[0.1.109]: https://github.com/jeremylongshore/agent-governance-plane/compare/v0.1.108...v0.1.109
 [0.1.108]: https://github.com/jeremylongshore/agent-governance-plane/compare/v0.1.107...v0.1.108
 [0.1.107]: https://github.com/jeremylongshore/agent-governance-plane/compare/v0.1.106...v0.1.107
 [0.1.106]: https://github.com/jeremylongshore/agent-governance-plane/compare/v0.1.105...v0.1.106

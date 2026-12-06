@@ -38,7 +38,9 @@ export const ToolCallResult = z.object({
   ...Base,
   kind: z.literal("tool_call_result"),
   ok: z.boolean(),
-  output: z.unknown(),
+  // Optional so a result with no `output` key stays valid, as it was under
+  // Zod 3 (where an `unknown` key could be absent). See 060-AT-ADR.
+  output: z.unknown().optional(),
 });
 
 /** Either direction: a protocol-level error (never a tool's own failure). */

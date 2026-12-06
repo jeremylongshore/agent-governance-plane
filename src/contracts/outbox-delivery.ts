@@ -14,6 +14,7 @@
 // part of the audit record. This contract makes delivery durable, NOT authoritative.
 
 import { z } from "zod";
+import { legacyInteger } from "./_common.ts";
 
 export const OutboxStatus = z.enum(["pending", "delivered"]);
 export type OutboxStatus = z.infer<typeof OutboxStatus>;
@@ -27,7 +28,7 @@ export const OutboxDelivery = z.object({
   summary: z.string().min(1),
   status: OutboxStatus.default("pending"),
   /** Delivery attempts made so far (>=1 once attempted). */
-  attempts: z.number().int().nonnegative().default(0),
+  attempts: legacyInteger().nonnegative().default(0),
   enqueuedAt: z.string().min(1),
   /** ISO timestamp of successful delivery; null while pending. */
   deliveredAt: z.string().nullable().default(null),

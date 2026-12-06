@@ -15,6 +15,7 @@
 // crash-durable on its own; the lease governs WHO may act for a session.
 
 import { z } from "zod";
+import { legacyInteger } from "./_common.ts";
 
 export const SessionLeaseStatus = z.enum(["active", "released", "reaped"]);
 export type SessionLeaseStatus = z.infer<typeof SessionLeaseStatus>;
@@ -24,7 +25,7 @@ export const SessionLease = z.object({
   /** The daemon instance that owns the session (a per-process id). */
   ownerInstanceId: z.string().min(1),
   /** Monotonic fence: a strictly higher token supersedes a lower one. */
-  fencingToken: z.number().int().positive(),
+  fencingToken: legacyInteger().positive(),
   /** ISO timestamp of the owner's last heartbeat. */
   heartbeatAt: z.string().min(1),
   /** ISO timestamp after which the lease is expired (reapable on recovery). */

@@ -30,7 +30,7 @@
 //      event is rejected, never partially processed.
 
 import { z } from "zod";
-import { IsoTimestamp } from "./_common.ts";
+import { IsoTimestamp, legacyInteger } from "./_common.ts";
 
 /**
  * How a source decides to fire.
@@ -108,7 +108,7 @@ export const TriggerSourceSpec = z
      * escalates. Null for a source with no cadence expectation (a pure webhook
      * that may legitimately never fire), which the supervisor does not watch.
      */
-    livenessTimeoutMs: z.number().int().positive().nullable().default(null),
+    livenessTimeoutMs: legacyInteger().positive().nullable().default(null),
     /**
      * Opaque, source-specific config (a cron expression, a webhook path, a Slack
      * channel id). Interpreted by the concrete source, opaque to the daemon.
@@ -131,7 +131,7 @@ export const TriggerHeartbeat = z
     /** ISO time of the source's most recent emitted event; null if none yet. */
     lastEventAt: IsoTimestamp.nullable(),
     /** Count of consecutive restarts, for restart-intensity bounding. */
-    restartCount: z.number().int().nonnegative().default(0),
+    restartCount: legacyInteger().nonnegative().default(0),
   })
   .strict();
 export type TriggerHeartbeat = z.infer<typeof TriggerHeartbeat>;

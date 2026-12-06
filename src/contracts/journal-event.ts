@@ -14,7 +14,7 @@
 // multi-tenant authority model lands.
 
 import { z } from "zod";
-import { Actor, Ed25519SignatureB64, IsoTimestamp, Sha256Hex } from "./_common.ts";
+import { Actor, Ed25519SignatureB64, IsoTimestamp, legacyInteger, Sha256Hex } from "./_common.ts";
 
 /** Schema version. v0 emits signed v2 events (matching the CCSC substrate). */
 export const JournalEventVersion = z.literal(2);
@@ -72,7 +72,7 @@ export const JournalEvent = z
   .object({
     v: JournalEventVersion,
     /** Monotonic sequence, starts at 1 on the first event. */
-    seq: z.number().int().positive(),
+    seq: legacyInteger().positive(),
     ts: IsoTimestamp,
     /** SHA-256 of the prior event's canonical bytes; null only for the genesis event. */
     prevHash: Sha256Hex.nullable(),

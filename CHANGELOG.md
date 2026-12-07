@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.111] - 2026-12-07
+
+### Changed
+
+- docs(readme): say AGP reimplements the CCSC kernel, matching ADR 040 (#144) (351998a)
+
 ## [0.1.110] - 2026-12-06
 
 ### Changed
@@ -784,7 +790,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Dependabot configuration
 - EditorConfig and gitattributes
 
-[Unreleased]: https://github.com/jeremylongshore/agent-governance-plane/compare/v0.1.110...HEAD
+[Unreleased]: https://github.com/jeremylongshore/agent-governance-plane/compare/v0.1.111...HEAD
+[0.1.111]: https://github.com/jeremylongshore/agent-governance-plane/compare/v0.1.110...v0.1.111
 [0.1.110]: https://github.com/jeremylongshore/agent-governance-plane/compare/v0.1.109...v0.1.110
 [0.1.109]: https://github.com/jeremylongshore/agent-governance-plane/compare/v0.1.108...v0.1.109
 [0.1.108]: https://github.com/jeremylongshore/agent-governance-plane/compare/v0.1.107...v0.1.108

@@ -53,10 +53,10 @@ The design is **contract-first**: six frozen contracts in `src/contracts/`
 (`journal-event`, `policy-verdict`, `gateway-message`, `intendant-adapter`,
 `sandbox-provider`, `channel-adapter`) lock the boundaries before code lands, and
 `mediate()` is generic over them — so production subsystems swap in without
-touching the loop. It **composes the CCSC kernel**
+touching the loop. It **reimplements and hardens the CCSC kernel**
 ([`claude-code-slack-channel`](https://github.com/jeremylongshore/claude-code-slack-channel)
-v0.10.0 — Slack relay, sandbox spawn, policy gate, hash-chained journal) rather
-than reinventing it.
+v0.10.0 — policy gate, hash-chained journal, nonce approval) in its own source,
+with no imports from CCSC ([ADR 040](000-docs/040-AT-ADR-substrate-boundary-reconciliation-2026-06-12.md)).
 
 ### Capabilities
 
@@ -75,7 +75,7 @@ than reinventing it.
 
 - **Fail-closed by construction** — a check that cannot prove a prerequisite refuses; network is off by default and *proven* off.
 - **Gate, don't impersonate** — AGP holds no model credentials; authority routes through a human approver, recorded in the journal.
-- **Compose, don't reinvent** — built on the production-shipped CCSC substrate.
+- **Adapt and harden** — reimplements the production-shipped CCSC primitives in its own source and hardens them (strictest-wins policy, signed journal checkpoint); see ADR 040.
 - **Honest claims** — public surfaces make exactly one security claim ("signed audit log of every tool call"), enforced as code by a banned-claim scanner (`scripts/claim-scan.sh`).
 
 ## Scope
